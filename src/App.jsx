@@ -102,6 +102,24 @@ const cases = [
   },
 ];
 
+const proofs = [
+  {
+    src: "/provas/faturamento-novembro.jpg",
+    title: "De R$ 10 mil para R$ 32 mil no mês",
+    alt: "Print de conversa em que a cliente conta que faturava até 10 mil por mês e chegou a 32 mil",
+  },
+  {
+    src: "/provas/agenda-esgotada.jpg",
+    title: "Agenda esgotada e lista de espera",
+    alt: "Print de mensagem da cliente: horários esgotados essa semana, com lista de espera caso tenha desistência",
+  },
+  {
+    src: "/provas/insta-cheio-mensagens.jpg",
+    title: "Direct cheio depois do anúncio",
+    alt: "Print de conversa no WhatsApp em que a cliente diz que o Instagram está cheio de mensagens",
+  },
+];
+
 const faqs = [
   {
     question: "Quanto preciso investir em anúncios?",
@@ -505,6 +523,28 @@ export default function App() {
               </p>
               <cite>Cliente da MB Digital, pelo WhatsApp</cite>
             </blockquote>
+
+            <div className="proofs">
+              <div className="proofs-heading">
+                <span className="section-kicker">PROVAS REAIS</span>
+                <h3>
+                  O que os clientes <span>me mandam.</span>
+                </h3>
+                <p>
+                  Prints das conversas, sem edição. Escondemos nomes e fotos
+                  para preservar a privacidade de cada cliente.
+                </p>
+              </div>
+
+              <div className="proofs-grid">
+                {proofs.map((proof) => (
+                  <figure className="proof-card" key={proof.src}>
+                    <figcaption>{proof.title}</figcaption>
+                    <img src={proof.src} alt={proof.alt} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -557,6 +597,52 @@ export default function App() {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        <section className="video-section section" id="video">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">SITES COM AGENDAMENTO</span>
+                <h2>
+                  E se o Instagram
+                  <br />
+                  <span>sair do ar amanhã?</span>
+                </h2>
+              </div>
+
+              <p>
+                Veja em pouco mais de um minuto como funciona uma página com a
+                sua cara, agendamento online e painel para organizar a agenda.
+              </p>
+            </div>
+
+            <div className="video-frame">
+              <video
+                src="/vsl-sites.mp4"
+                poster="/vsl-sites-capa.jpg"
+                controls
+                playsInline
+                preload="none"
+              >
+                Seu navegador não conseguiu reproduzir o vídeo.
+              </video>
+            </div>
+
+            <div className="video-actions">
+              <WhatsAppButton message="Olá! Vi o vídeo no site e quero uma página com agendamento para o meu negócio.">
+                Quero um site assim
+              </WhatsAppButton>
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
+                <Instagram size={18} /> Ver no Instagram
+              </a>
             </div>
           </div>
         </section>
