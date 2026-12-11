@@ -120,7 +120,22 @@ const proofs = [
   },
 ];
 
-const faqs = [
+export const faqs = [
+  {
+    question: "O atendimento é presencial ou online?",
+    answer:
+      "É 100% online. Sou de Cajazeiras/PB, mas não tenho escritório: todo o atendimento é feito pelo WhatsApp e por chamada de vídeo. Por isso atendo com a mesma proximidade negócios de Cajazeiras, Sousa, Pombal, Patos, do Sertão da Paraíba, do Cariri cearense e de qualquer cidade do Brasil.",
+  },
+  {
+    question: "Você atende só Cajazeiras?",
+    answer:
+      "Não. Boa parte dos clientes é de Cajazeiras e do Sertão da Paraíba, porque conheço bem o público daqui, mas como o trabalho é online atendo empresas de qualquer cidade. As campanhas são configuradas para alcançar as pessoas da cidade e da região de cada cliente.",
+  },
+  {
+    question: "Quanto custa contratar um gestor de tráfego pago?",
+    answer:
+      "São dois valores separados: a gestão (o meu trabalho de criar, acompanhar e otimizar as campanhas) e a verba dos anúncios, que você paga direto à Meta ou ao Google. O valor da gestão depende de quantas plataformas e campanhas o seu negócio precisa. No diagnóstico gratuito pelo WhatsApp eu passo a proposta para o seu caso.",
+  },
   {
     question: "Quanto preciso investir em anúncios?",
     answer:
@@ -200,13 +215,17 @@ const textButtonStyle = {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const [consent, setConsent] = React.useState(() =>
-    typeof window !== "undefined" ? window.MBConsent?.get() ?? null : null
-  );
-  const [consentOpen, setConsentOpen] = React.useState(() =>
-    typeof window !== "undefined" ? !window.MBConsent?.get() : false
-  );
+  // Começa fechado e lê a escolha depois que a página carrega,
+  // para o HTML pré-renderizado e o do navegador serem iguais.
+  const [consent, setConsent] = React.useState(null);
+  const [consentOpen, setConsentOpen] = React.useState(false);
   const [privacyOpen, setPrivacyOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const saved = window.MBConsent?.get() ?? null;
+    setConsent(saved);
+    setConsentOpen(!saved);
+  }, []);
 
   React.useEffect(() => {
     const openConsent = () => setConsentOpen(true);
@@ -304,7 +323,7 @@ export default function App() {
             <div className="hero-content">
               <div className="eyebrow">
                 <span className="status-dot" />
-                TRÁFEGO PAGO PARA NEGÓCIOS QUE VENDEM PELO INSTAGRAM
+                GESTOR DE TRÁFEGO PAGO · CAJAZEIRAS/PB E ONLINE
               </div>
 
               <h1>
@@ -318,8 +337,8 @@ export default function App() {
               <p className="hero-description">
                 Gestão de Meta Ads e Google Ads para lojas de roupa,
                 clínicas de estética, centros de beleza e e-commerces.
-                Atendimento próximo em Cajazeiras, Sousa e região, e online
-                para todo o Brasil.
+                Atendimento 100% online, de Cajazeiras/PB para Sousa, o
+                Sertão da Paraíba e todo o Brasil.
               </p>
 
               <div className="hero-actions">
@@ -672,7 +691,7 @@ export default function App() {
               <h2>
                 Estratégia com
                 <br />
-                <span>atendimento próximo.</span>
+                <span>atendimento direto.</span>
               </h2>
 
               <p>
@@ -683,10 +702,11 @@ export default function App() {
               </p>
 
               <p>
-                Sou do Sertão da Paraíba e conheço o público daqui. Atendo
-                pessoalmente em Cajazeiras, Sousa e região, e online para
-                qualquer cidade do Brasil, sempre com contato direto comigo
-                pelo WhatsApp.
+                Sou de Cajazeiras, no Sertão da Paraíba, e conheço o público
+                daqui. O atendimento é 100% online, pelo WhatsApp e por chamada
+                de vídeo, para negócios de Cajazeiras, Sousa, Pombal, Patos, do
+                Cariri cearense e de qualquer cidade do Brasil, sempre com
+                contato direto comigo.
               </p>
 
               <div className="benefits">
@@ -823,8 +843,8 @@ export default function App() {
               <BrandLogo />
 
               <p>
-                Gestão de tráfego pago e estratégias digitais
-                para empresas que querem crescer.
+                Matheus Batista, gestor de tráfego pago em Cajazeiras/PB.
+                Meta Ads, Google Ads e landing pages com atendimento online.
               </p>
             </div>
 
@@ -855,7 +875,7 @@ export default function App() {
                 <Instagram size={16} /> Instagram
               </a>
 
-              <span>Cajazeiras/PB e online</span>
+              <span>Cajazeiras/PB · atendimento online</span>
             </div>
           </div>
 

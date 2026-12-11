@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-ssr/
+# Nunca subir códigos de recuperação ou senhas
+*recovery-codes*
+*.env
+.env*
