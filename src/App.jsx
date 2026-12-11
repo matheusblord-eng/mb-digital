@@ -19,7 +19,8 @@ import {
   X,
 } from "lucide-react";
 
-import logo from "../unnamed.png";
+// Versão leve da logo (o original unnamed.png tem 1254 px e quase 1 MB).
+import logo from "./assets/logo-mb.webp";
 
 const WHATSAPP = "https://wa.me/5583999378365";
 const INSTAGRAM = "https://www.instagram.com/matheussbl/";
@@ -189,6 +190,8 @@ function BrandLogo() {
       <img
         src={logo}
         alt="Logomarca MB Digital"
+        width="54"
+        height="54"
         style={{
           width: "54px",
           height: "54px",
