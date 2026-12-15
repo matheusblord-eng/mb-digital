@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "mb-digital-kappa.vercel.app" }],
+      "destination": "https://mbdigitalmkt.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
