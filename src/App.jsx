@@ -121,6 +121,18 @@ const proofs = [
     title: "Direct cheio depois do anúncio",
     alt: "Print de conversa no WhatsApp em que a cliente diz que o Instagram está cheio de mensagens",
   },
+  {
+    video: "/provas/direct-a-todo-vapor.mp4",
+    src: "/provas/direct-a-todo-vapor.jpg",
+    title: "O direct da loja a todo vapor",
+    alt: "Story da loja cliente mostrando a caixa de mensagens do Instagram cheia, com o recado: o direct está a todo vapor, muitas mensagens chegando",
+  },
+  {
+    video: "/provas/feedback-pedidos-horario.mp4",
+    src: "/provas/feedback-pedidos-horario.jpg",
+    title: "Pedidos de horário chegando no WhatsApp",
+    alt: "Print da cliente mostrando as notificações de novos clientes pedindo horário no WhatsApp, com a mensagem: sucesso",
+  },
 ];
 
 export const faqs = [
@@ -564,7 +576,20 @@ export default function App() {
                 {proofs.map((proof) => (
                   <figure className="proof-card" key={proof.src}>
                     <figcaption>{proof.title}</figcaption>
-                    <img src={proof.src} alt={proof.alt} loading="lazy" />
+                    {proof.video ? (
+                      <video
+                        src={proof.video}
+                        poster={proof.src}
+                        aria-label={proof.alt}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                      />
+                    ) : (
+                      <img src={proof.src} alt={proof.alt} loading="lazy" />
+                    )}
                   </figure>
                 ))}
               </div>
