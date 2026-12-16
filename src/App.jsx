@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Instagram,
+  MapPin,
   Menu,
   MessageCircle,
   Cookie,
@@ -24,6 +25,7 @@ import logo from "./assets/logo-mb.webp";
 
 const WHATSAPP = "https://wa.me/5583999378365";
 const INSTAGRAM = "https://www.instagram.com/matheussbl/";
+const PERFIL_GOOGLE = "https://www.google.com/maps?cid=15748051432712748593";
 
 const services = [
   {
@@ -875,7 +877,15 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Instagram size={16} /> Instagram
+                <Instagram size={16} /> Instagram da MB Digital
+              </a>
+
+              <a
+                href={PERFIL_GOOGLE}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPin size={16} /> MB Digital no Google
               </a>
 
               <span>Cajazeiras/PB · atendimento online</span>
