@@ -37,4 +37,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://mbdigitalmkt.vercel.app/sitemap.xml
+Sitemap: https://mbdigitalmkt.com.br/sitemap.xml
